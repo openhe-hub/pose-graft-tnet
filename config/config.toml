@@ -1,0 +1,31 @@
+# ==========================================================
+# Configuration for the Hierarchical Pose Grafting Network
+# ==========================================================
+
+# --- 训练超参数 ---
+[training]
+epochs = 100
+batch_size = 64
+learning_rate = 0.001
+# 用于数据加载的 CPU 工作进程数。在 Windows 上如果遇到问题，可以设为 0。
+num_workers = 4
+
+# --- 数据集相关配置 ---
+[data]
+video_dir = "datasets/chatsign_200_wo_retarget"
+target_dir = "datasets/chatsign_200_conf_v2"
+ref_file = "datasets/pose/ref.pkl"
+
+# --- 模型架构与路径配置 ---
+[model]
+# 定义姿态关键点的结构
+body_points = 18
+face_points = 68
+hand_points = 21
+dims = 2  # 2D 姿态
+
+# 每个 PointNet 编码器输出的全局特征向量的维度
+feature_dims = 1024
+
+# 训练完成后，模型权重的保存路径
+save_path = "checkpoint/pose-tnet-res-simple.pth"
